@@ -714,6 +714,17 @@ pre.record .off{color:#8e7685}
 .dlg input.tinput{width:100%}
 .soon{opacity:.55;pointer-events:none}
 .pilot #smp,.pilot #fsmp{display:none}
+#consentPill{display:none}.choice-q{font-weight:700;font-size:17px;margin:4px 0 2px}
+.choices{display:grid;gap:10px;margin:6px 0 12px}
+.choice{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:12px 14px;font:inherit;cursor:pointer}
+.choice b{display:block;font-size:16px}.choice small{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.35}
+.choice .dot{flex:0 0 20px;height:20px;border-radius:50%;border:2px solid var(--ink);margin-top:2px;background:#fff}
+.choice[aria-checked="true"]{background:var(--fur-soft);box-shadow:3px 3px 0 var(--ink)}.choice[aria-checked="true"] .dot{background:var(--rose);box-shadow:inset 0 0 0 3px #fff}
+.choice:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.what-saved{margin:4px 0 10px}.what-saved summary{cursor:pointer;font-weight:600;color:var(--rose-deep)}
+.record-list{font-size:14px;margin-top:8px}.record-list .rl{display:grid;grid-template-columns:44% 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--fur-soft)}.record-list .rl span:first-child{color:var(--muted)}
+.record-list .never{margin-top:8px;color:var(--muted);font-size:13px}
+#contribBtn:disabled{opacity:.55;cursor:not-allowed}
 .acct-tabs{display:flex;gap:6px;margin-bottom:6px}.acct-tabs button{flex:1;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:8px 10px;font:inherit;font-weight:600;cursor:pointer}
 .acct-tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
 .acct-check{display:flex;gap:8px;align-items:center;font-size:14px;margin:6px 0}
@@ -1033,17 +1044,18 @@ pre.record .off{color:#8e7685}
       </article>
       <article class="card">
         <div class="card-top"><h3>For the MenoPaws pilot</h3><span class="pill" id="consentPill">Not shared</span></div>
-        <p class="hint" style="margin:0 0 6px">Everything is off until you turn it on. You can withdraw any time.</p>
-        <div class="share-all"><button class="btn" type="button" id="shareAll">Yes, share all three</button><span class="hint" id="shareAllNote">Turns on the three switches below. You can turn any of them off again.</span></div>
+        <p class="choice-q">Would you like to help other women by sharing your answers?</p>
+        <p class="hint" style="margin:0 0 8px">Pick one. You can change or delete it later.</p>
+        <div class="choices" role="radiogroup" aria-label="What to share"><button type="button" class="choice" role="radio" aria-checked="false" data-choice="all"><span class="dot" aria-hidden="true"></span><span><b>Share everything</b><small id="chAllD">Your answers, background details and story</small></span></button><button type="button" class="choice" role="radio" aria-checked="false" data-choice="answers"><span class="dot" aria-hidden="true"></span><span><b>Share my answers only</b><small>Symptoms, stage and timeline. No story, no background details</small></span></button><button type="button" class="choice" role="radio" aria-checked="false" data-choice="private"><span class="dot" aria-hidden="true"></span><span><b>Keep it private</b><small id="chPrivD">Nothing is shared with the pilot</small></span></button></div>
         <p class="hint acct-note" id="acctNote"></p>
-        <div class="toggle"><button class="switch" role="switch" aria-checked="false" id="cData" aria-labelledby="cDataT"></button><div><div class="t" id="cDataT">Add my answers to the MenoPaws pilot</div><div class="d">Age range, country, stage, symptoms, timeline and what helped. No name, email, city or exact age. Wellbeing and safety answers are never shared.</div></div></div>
-        <div class="toggle"><button class="switch" role="switch" aria-checked="false" id="cStory" aria-labelledby="cStoryT" disabled></button><div><div class="t" id="cStoryT">Include my story, in my own words</div><div class="d">We remove names, places and dates on your device, then you check it before it is saved.</div></div></div>
+        <div class="toggle" hidden><button class="switch" role="switch" aria-checked="false" id="cData" aria-labelledby="cDataT"></button><div><div class="t" id="cDataT">Add my answers to the MenoPaws pilot</div><div class="d">Age range, country, stage, symptoms, timeline and what helped. No name, email, city or exact age. Wellbeing and safety answers are never shared.</div></div></div>
+        <div class="toggle" hidden><button class="switch" role="switch" aria-checked="false" id="cStory" aria-labelledby="cStoryT" disabled></button><div><div class="t" id="cStoryT">Include my story, in my own words</div><div class="d">We remove names, places and dates on your device, then you check it before it is saved.</div></div></div>
         <div class="story-review" id="storyReview" hidden><label class="flabel" for="storyEdit">Check your story before it is shared</label><p class="hint" style="margin:0 0 6px">We replaced names, places, dates and contact details with tags like [name]. Read it once more and remove anything that could identify you or someone else, such as a workplace, a doctor or a clinic.</p><textarea id="storyEdit" class="tinput" rows="6" maxlength="2000"></textarea></div>
-        <div class="toggle"><button class="switch" role="switch" aria-checked="false" id="cSens" aria-labelledby="cSensT" disabled></button><div><div class="t" id="cSensT">Include background details</div><div class="d">Ethnicity, pregnancy history, health background and daily life. These help researchers see who's affected and why.</div></div></div>
+        <div class="toggle" hidden><button class="switch" role="switch" aria-checked="false" id="cSens" aria-labelledby="cSensT" disabled></button><div><div class="t" id="cSensT">Include background details</div><div class="d">Ethnicity, pregnancy history, health background and daily life. These help researchers see who's affected and why.</div></div></div>
         <div class="toggle" hidden><button class="switch" role="switch" aria-checked="false" id="cContact" aria-labelledby="cContactT" disabled></button><div><div class="t" id="cContactT">Researchers may invite me to a study</div><div class="d">Invitations come through MenoPaws. Your identity stays hidden.</div></div></div>
-        <div class="hint" style="margin-top:6px">Exactly what will be saved:</div>
-        <pre class="record" id="record"></pre>
-        <p class="deid-note"><b>When you share,</b> we keep only the answers you switched on. Only the MenoPaws team can see saved answers, and we keep them until the pilot ends. <button class="linkbtn" data-privacy>Read the privacy notice</button></p>
+        <details class="what-saved" id="whatSaved" hidden><summary>See exactly what we'll save</summary>
+        <div class="record-list" id="record"></div></details>
+        <p class="deid-note"><b>When you share,</b> we keep only what you chose. Only the MenoPaws team can see shared answers, and we keep them until the pilot ends. <button class="linkbtn" data-privacy>Read the privacy notice</button></p>
         <div class="actions"><button class="btn" id="contribBtn">Keep it private &amp; see patterns</button></div>
       </article>
     </div>
@@ -2242,21 +2254,25 @@ function buildPayload() {
   if (story) record.story_text = story;
   return { consent: { data: consent.data === true, sensitive: consent.sens === true, story: !!story }, record };
 }
+const LABELS = {
+  age_band: "Age range", country: "Country", stage: "Stage", symptoms: "Symptoms", symptoms_detected_in_text: "Symptoms found in your story",
+  impact_1_to_10: "Impact on daily life (1–10)", affects: "Areas affected", time_to_recognition: "Time until it was named", felt_heard: "Felt heard by a clinician", helped: "What helped",
+  ethnicity: "Ethnicity", ethnicity_detail: "Ethnicity detail", pregnancies: "Pregnancies", children: "Children", pregnancy_losses_or_endings: "Pregnancy losses or endings", loss_timing: "Timing of losses",
+  conditions: "Health conditions", anxiety_depression_before_40s: "Anxiety or depression before your 40s", takes_medications: "Takes medications", gyn_breast_brain_surgery: "Surgery", surgery_type: "Surgery type",
+  hormones: "Hormones", sleep: "Sleep", exercise_days: "Exercise days a week", diet: "Diet", alcohol_per_week: "Alcohol per week", stress_1_to_10: "Stress (1–10)", story_text: "Your story",
+};
+let shareChoice = null; // "all" | "answers" | "private" | null (not chosen yet)
 renderRecord = function () {
-  const rec = $("#record"), pill = $("#consentPill"), btn = $("#contribBtn");
-  if (!consent.data) {
-    rec.textContent = "Nothing will be saved.\nTurn on the first switch to preview your record.";
-    pill.textContent = "Not shared"; pill.className = "pill private";
-    btn.textContent = "Keep it private & see patterns"; return;
-  }
+  const rec = $("#record"), btn = $("#contribBtn"), box = $("#whatSaved");
+  let signed = false; try { signed = signedIn(); } catch (e) { /* accounts code not loaded yet */ }
+  if (!shareChoice) { btn.disabled = true; btn.textContent = "Choose an option above"; }
+  else { btn.disabled = false; btn.textContent = signed ? "Save & see patterns" : shareChoice === "private" ? "Keep it private & see patterns" : "Share & see patterns"; }
+  if (!consent.data) { box.hidden = true; rec.innerHTML = ""; return; }
+  box.hidden = false;
   const { record } = buildPayload();
-  const shown = { ...record };
-  if (shown.story_text && shown.story_text.length > 280) shown.story_text = shown.story_text.slice(0, 280) + "…";
-  rec.textContent = JSON.stringify(shown, null, 2) +
-    "\n\n// Never saved: wellbeing and safety answers, medication names, notes typed under \"Other\", your name, email, city and IP address." +
-    (consent.sens ? "" : "\n// Background details: not shared") + (record.story_text ? "" : "\n// Your story: not shared");
-  pill.textContent = "Will be saved"; pill.className = "pill open";
-  btn.textContent = "Save my answers & see patterns";
+  const val = v => esc(Array.isArray(v) ? v.join(", ") : String(v));
+  rec.innerHTML = Object.keys(LABELS).filter(k => record[k] != null).map(k => `<div class="rl"><span>${LABELS[k]}</span><span>${k === "story_text" && record[k].length > 200 ? val(record[k].slice(0, 200)) + "…" : val(record[k])}</span></div>`).join("") +
+    `<p class="never">Never saved: your name, city, wellbeing and safety answers, medication names and notes typed under "Other".</p>`;
 };
 
 /* ---------- 3. Save, then show her deletion code ---------- */
@@ -2316,10 +2332,10 @@ function openPrivacy() {
   openDialog(`<h2 id="dlgTitle">Privacy notice</h2>
     <p class="hint">MenoPaws pilot · December 2026</p>
     <p>MenoPaws is a pilot run by a small volunteer team. We want to learn how women experience perimenopause and menopause, and make MenoPaws more useful. It is not medical advice.</p>
-    <h3>What we save, only if you switch it on</h3>
+    <h3>What we save, only if you choose to share</h3>
     <ul><li>Your tap answers: age range, country, stage, symptoms, impact, timeline, whether you felt heard, and what helped.</li>
-    <li>Background details, if you switch them on: ethnicity, pregnancy history, health background and daily life.</li>
-    <li>Your story in your own words, if you switch it on, after names, places and dates are removed on your device and you have checked it.</li>
+    <li>Background details, if you choose "Share everything": ethnicity, pregnancy history, health background and daily life.</li>
+    <li>Your story in your own words, if you choose "Share everything", after names, places and dates are removed on your device and you have checked it.</li>
     <li>The month you shared. Not the exact time.</li></ul>
     <h3>If you create an account</h3>
     <ul><li>We keep your email address and password in our login system (Amazon Cognito), separate from your answers. Your answers are stored under a scrambled ID, so they don't show your email.</li>
@@ -2453,25 +2469,36 @@ function renderDashReal() {
 $("#resetBtn").addEventListener("click", () => { reviewedStory = null; usedDemoAnswers = DEMO; $("#storyReview").hidden = true; closeDialog(); });
 renderRecord();
 // Test hooks, only in demo mode (?demo)
-if (DEMO) window.mp = { go: n => go(n), buildPayload: () => buildPayload(), setStats: s => { realStats = s; renderDash(false); }, setStory: t => { A.story = t; } };
+if (DEMO) window.mp = { choose: c => applyChoice(c), go: n => go(n), buildPayload: () => buildPayload(), setStats: s => { realStats = s; renderDash(false); }, setStory: t => { A.story = t; } };
 
-
-/* ---------- One-tap "share all": her own action turns on all three switches ---------- */
-function syncShareAll() {
-  const on = ["#cData", "#cStory", "#cSens"].map(x => $(x).getAttribute("aria-checked") === "true");
-  const allOn = on[0] && on[2] && (on[1] || !A.story);
-  $("#shareAll").textContent = allOn ? "All shared ✓" : "Yes, share all three";
-  $("#shareAll").disabled = allOn;
+/* ---------- One choice instead of three switches ---------- */
+const isOn = id => $(id).getAttribute("aria-checked") === "true";
+const setSwitch = (id, on) => { if (isOn(id) !== on) $(id).click(); };
+function applyChoice(c) {
+  shareChoice = c;
+  document.querySelectorAll(".choice").forEach(b => b.setAttribute("aria-checked", b.dataset.choice === c));
+  if (c === "private") setSwitch("#cData", false);
+  else {
+    setSwitch("#cData", true);
+    setSwitch("#cSens", c === "all");
+    setSwitch("#cStory", c === "all" && !!A.story);
+  }
+  updateStoryReview();
 }
-$("#shareAll").addEventListener("click", () => {
-  if ($("#cData").getAttribute("aria-checked") !== "true") $("#cData").click();
-  if ($("#cSens").getAttribute("aria-checked") !== "true") $("#cSens").click();
-  if (A.story && $("#cStory").getAttribute("aria-checked") !== "true") $("#cStory").click();
-  if (!A.story) toast("Shared your answers and background details. You skipped the story question, so there is no story to add.");
-  else toast("All three are on. Check your story below before saving.");
-  syncShareAll();
+document.querySelectorAll(".choice").forEach(b => b.addEventListener("click", () => applyChoice(b.dataset.choice)));
+$(".choices").addEventListener("keydown", e => { // arrow keys move between options, like radio buttons
+  if (!["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  const all = [...document.querySelectorAll(".choice")], i = all.indexOf(document.activeElement);
+  const n = all[(i + (e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : all.length - 1)) % all.length];
+  e.preventDefault(); n.focus(); applyChoice(n.dataset.choice);
 });
-new MutationObserver(syncShareAll).observe($("#cData").closest(".card"), { subtree: true, attributes: true, attributeFilter: ["aria-checked"] });
+function syncChoiceText() {
+  $("#chAllD").textContent = A.story ? "Your answers, background details and story" : "Your answers and background details";
+}
+const _renderSummaryC = renderSummary;
+renderSummary = function () { _renderSummaryC(); syncChoiceText(); };
+$("#resetBtn").addEventListener("click", () => { shareChoice = null; document.querySelectorAll(".choice").forEach(b => b.setAttribute("aria-checked", "false")); renderRecord(); });
+renderRecord();
 
 /* ================= Accounts: email + password with Amazon Cognito =================
    Her email lives only in Cognito. Her answers are saved under a scrambled ID that only
@@ -2537,8 +2564,10 @@ function syncAcctUi() {
   const b = $("#navAcct"); b.textContent = session ? "My account" : "Log in"; b.dataset.go = "login";
   const note = $("#acctNote");
   if (note) note.innerHTML = session
-    ? `You're logged in as <b>${h(session.email)}</b>, so this saves to your account. You can see, change or delete it any time in <button class="linkbtn" data-go-acct>My account</button>.`
-    : `Want to change your answers later? <button class="linkbtn" data-go-acct>Log in or create an account</button> first. Or share without an account and get a private deletion code.`;
+    ? `Logged in as <b>${h(session.email)}</b>. Saving also keeps your summary in <button class="linkbtn" data-go-acct>My account</button>, private to you.`
+    : `<button class="linkbtn" data-go-acct>Log in</button> to keep your summary and change your answers later. No account? You'll get a private code instead.`;
+  const pd = $("#chPrivD"); if (pd) pd.textContent = session ? "Nothing is shared. Your summary is still saved to your account." : "Nothing is shared with the pilot";
+  if (typeof renderRecord === "function") renderRecord();
   if (!$("#s-login").hidden) renderAcct();
 }
 document.addEventListener("click", e => { if (e.target.closest("[data-go-acct]")) { e.preventDefault(); go("login"); } });
@@ -2647,7 +2676,7 @@ async function renderMe(card) {
   if (!$("#meBody")) return;
   renderCheckinSection(); renderSummarySection();
   const body = $("#meBody");
-  if (!myRecord) { body.innerHTML = `<h3>Shared with the pilot</h3><p class="hint">You haven't shared any answers yet. Tell your story, then switch on sharing at the end.</p><button class="btn small" data-go-story>Start my story</button>`; body.querySelector("[data-go-story]").onclick = () => go("chat"); return; }
+  if (!myRecord) { body.innerHTML = `<h3>Shared with the pilot</h3><p class="hint">You haven't shared any answers yet. Tell your story, then choose what to share at the end.</p><button class="btn small" data-go-story>Start my story</button>`; body.querySelector("[data-go-story]").onclick = () => go("chat"); return; }
   const r = myRecord, rows = Object.keys(FIELD_LABELS).filter(k => r[k] != null).map(k => `<tr><th>${FIELD_LABELS[k]}</th><td>${h(show(r[k]))}</td></tr>`).join("");
   const hasSens = SENS_FIELDS.some(k => r[k] != null);
   body.innerHTML = `<h3>Shared with the pilot</h3><p class="hint" style="margin:0">First shared ${h(r.collected || "")}${r.updated && r.updated !== r.collected ? `, last changed ${h(r.updated)}` : ""}. Only the MenoPaws team can see this.</p>
@@ -2687,24 +2716,28 @@ function confirmDeleteAccount() {
   };
 }
 
-/* ---------- Saving from the end of the story ---------- */
+/* ---------- Saving from the end of the story ----------
+   Logged in: one Save keeps her summary in her account (private) and, if she chose to share,
+   saves her shared answers too. Logged out: the anonymous flow (code) or nothing. */
 const _contrib = $("#contribBtn").onclick;
 $("#contribBtn").onclick = async () => {
-  if (!signedIn() || !consent.data || usedDemoAnswers) return _contrib();
+  if (!shareChoice) return;
+  if (!signedIn() || usedDemoAnswers) return _contrib();
   const btn = $("#contribBtn"), label = btn.textContent;
   btn.disabled = true; btn.textContent = "Saving…";
+  const done = [];
   try {
-    myRecord = (await api("/me/record", buildPayload())).record;
-    contributed = true;
-    openDialog(`<h2 id="dlgTitle">Thank you. Your answers are saved to your account.</h2>
-      <p>You can see, change or delete them any time in <b>My account</b>. There's no code to keep.</p>
+    mySummary = (await api("/me/summary", { answers: summaryAnswers() })).summary; done.push("your doctor summary (private to you)");
+    if (consent.data) { myRecord = (await api("/me/record", buildPayload())).record; contributed = true; done.push(shareChoice === "all" ? "your shared answers, background details" + (buildPayload().record.story_text ? " and story" : "") : "your shared answers"); }
+    openDialog(`<h2 id="dlgTitle">Saved to your account</h2>
+      <p>We saved ${done.map(h).join(" and ")}. You can see, change or delete ${done.length > 1 ? "them" : "it"} any time in <b>My account</b>.</p>
       <div class="row"><button class="btn small ghost" id="svAcct">Go to My account</button><button class="btn small" id="svDash">See the patterns</button></div>`);
     $("#svAcct").onclick = () => { closeDialog(); go("login"); };
     $("#svDash").onclick = () => { closeDialog(); go("dash"); };
-  } catch (e) { if (e.status !== 401) toast("We couldn't save right now, so nothing was shared. Please try again in a moment."); }
-  finally { btn.disabled = false; btn.textContent = label; }
+  } catch (e) {
+    if (e.status !== 401) toast(done.length ? "Your summary is saved, but sharing didn't go through. Please try again." : e.status === 400 ? "Your summary is too long to save. Please shorten your story." : "We couldn't save right now. Please try again in a moment.");
+  } finally { btn.disabled = false; btn.textContent = label; }
 };
-
 
 /* ================= Phase 2: saved summary and check-ins (private to her) ================= */
 const NEVER_SAVE = ["mood", "safe"]; // wellbeing and safety answers stay on the day only
@@ -2721,32 +2754,9 @@ function askFirst(title, text, okLabel, onOk) {
 }
 function fmtDay(d) { const [y, m, dd] = d.split("-").map(Number); return new Date(Date.UTC(y, m - 1, dd)).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }); }
 
-// "Save to my account" on the summary page
-(function addSaveSummaryButton() {
-  const actions = $("#copyBtn").parentElement;
-  const b = document.createElement("button"); b.className = "btn small"; b.id = "saveSumBtn"; b.textContent = "Save to my account";
-  actions.insertBefore(b, actions.firstChild);
-  const note = document.createElement("p"); note.className = "hint"; note.id = "saveSumNote"; note.style.margin = "6px 0 0";
-  actions.after(note);
-  b.onclick = async () => {
-    if (usedDemoAnswers) return toast("These are sample answers, so there's nothing to save.");
-    if (!signedIn()) { toast("Log in or create an account to save your summary."); return go("login"); }
-    b.disabled = true; b.textContent = "Saving…";
-    try { mySummary = (await api("/me/summary", { answers: summaryAnswers() })).summary; toast("Saved. Open it any time from My account."); }
-    catch (e) { if (e.status !== 401) toast(e.status === 400 ? "Your summary is too long to save. Please shorten your story." : "We couldn't save right now. Please try again."); }
-    finally { b.disabled = false; b.textContent = "Save to my account"; syncSaveNote(); }
-  };
-})();
-function syncSaveNote() {
-  const n = $("#saveSumNote"); if (!n) return;
-  n.textContent = signedIn()
-    ? "Saves your answers and plan, privately. Your wellbeing and safety answers are never saved. Edits typed into the text above aren't saved."
-    : "Log in to save this summary and come back to it later.";
-}
-
 function renderSummarySection() {
   const el = $("#meSummary"); if (!el) return;
-  if (!mySummary) { el.innerHTML = `<h3>My doctor summary</h3><p class="hint">Not saved yet. After you tell your story, use <b>Save to my account</b> on Your summary.</p>`; return; }
+  if (!mySummary) { el.innerHTML = `<h3>My doctor summary</h3><p class="hint">Not saved yet. It's saved when you tap <b>Save</b> at the end of Your summary.</p>`; return; }
   el.innerHTML = `<h3>My doctor summary</h3><p class="hint" style="margin:0">Saved ${h(fmtDay(mySummary.saved))}. Private to you; it isn't part of the pilot.</p>
     <div class="row"><button class="btn small" id="sumOpen">Open my summary</button><button class="btn small ghost danger" id="sumDel">Delete it</button></div>`;
   $("#sumOpen").onclick = () => {
@@ -2826,7 +2836,7 @@ function openCheckin() {
 }
 
 const _goAcct = go;
-go = function (name) { _goAcct(name); if (name === "login") renderAcct(); if (name === "summary") { syncAcctUi(); syncSaveNote(); } };
+go = function (name) { _goAcct(name); if (name === "login") renderAcct(); if (name === "summary") syncAcctUi(); };
 syncAcctUi();
 if (DEMO) Object.assign(window.mp, { session: () => session, acct: () => acctView, useReal: () => { usedDemoAnswers = false; } });
 
