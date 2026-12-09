@@ -732,6 +732,13 @@ pre.record .off{color:#8e7685}
 .acct-table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:14px}.acct-table th{text-align:left;font-weight:600;padding:6px 8px 6px 0;vertical-align:top;width:45%;color:var(--muted)}.acct-table td{padding:6px 0}.acct-table tr+tr{border-top:1px solid var(--fur-soft)}
 .acct-actions{margin-top:16px}.btn.danger{border-color:var(--rose-deep);color:var(--rose-deep)}.btn.small.danger:not(.ghost){background:var(--rose-deep);color:#fff}
 #meBody textarea{width:100%}.acct-note{margin:0 0 10px;font-size:13px}
+.comm-gate{margin-bottom:14px}.comm-gate h3{margin-top:0}.comm-gate .tinput{width:100%}
+.comm-mod{margin:0 0 12px}#commQueue{margin-top:10px;display:flex;flex-direction:column;gap:10px}
+.q-item{background:var(--card);border:2px dashed var(--ink);border-radius:var(--r);padding:12px 14px}.q-item.urgent{border:2px solid var(--rose-deep);background:#fff3f8}
+.urgent-tag{background:var(--rose-deep);color:#fff;border-radius:999px;padding:1px 8px}
+.post-body{white-space:pre-wrap;margin:0}.replies{display:flex;flex-direction:column;gap:8px;border-top:1px dashed var(--fur-soft);padding-top:8px}
+.replies .reply.pending{border-style:dashed;opacity:.85}.replies textarea{width:100%}
+.help-list{padding-left:18px;margin:8px 0 12px}.help-list li{margin:4px 0}.report-reasons{margin:8px 0}
 .me-sec{border-top:2px dashed var(--fur-soft);margin-top:16px;padding-top:8px}.me-sec h3{margin:6px 0}
 .ci-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.ci-chips button{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
 .ci-chips button[aria-pressed="true"]{background:var(--pink);font-weight:600}
@@ -859,8 +866,8 @@ pre.record .off{color:#8e7685}
       <div>
         <div class="eyebrow">Paws Goss</div>
         <h2>Discussion</h2>
-        <p>Healthy gossip about perimenopause and menopause. Moderated by real doctors to keep every conversation safe, science-backed and supportive.</p>
-        <span class="proto-pill">Coming soon: these are example posts. Posting and doctor visits are not open yet.</span>
+        <p>Healthy gossip about perimenopause and menopause. Read by the MenoPaws team before anything appears, to keep every conversation kind, safe and private.</p>
+        <span class="proto-pill">For MenoPaws members. Doctor visits are coming soon.</span>
       </div>
     </div>
     <div class="talk-grid">
@@ -873,8 +880,10 @@ pre.record .off{color:#8e7685}
             <label class="anon"><input type="checkbox" id="postAnon" checked> Post anonymously</label>
             <button class="btn small" id="postBtn">Post</button>
           </div>
-          <p class="hint">A doctor-moderator reviews every post before it goes live.</p>
+          <p class="hint" id="postHint">A MenoPaws moderator reads every post before it appears.</p>
         </div>
+        <div class="card comm-gate" id="commGate" hidden></div>
+        <div class="comm-mod" id="commMod" hidden><button class="btn small ghost" id="commModBtn">Moderation queue</button><div id="commQueue" hidden></div></div>
         <div class="chips talk-filters" id="talkFilters" role="group" aria-label="Filter by topic"></div>
         <div id="threads"></div>
       </div>
@@ -882,10 +891,10 @@ pre.record .off{color:#8e7685}
         <div class="card side-card">
           <h3>How Paws Goss stays safe</h3>
           <ul class="checks">
-            <li>Every post is reviewed by a doctor-moderator</li>
-            <li>Doctor answers carry a <span class="docbadge">Doctor</span> badge</li>
+            <li>The MenoPaws team reads every post and reply before it appears</li>
+            <li>Nicknames only, never your name or email</li>
             <li>Misinformation and product pitches are removed</li>
-            <li>Anonymous by default</li>
+            <li>Report anything that worries you; posts are never used for research</li>
           </ul>
           <p class="hint">Not for emergencies. Call 911, or call or text 988 if you're struggling.</p>
         </div>
@@ -2342,6 +2351,10 @@ function openPrivacy() {
     <li>You can see, change or delete your shared answers, or delete your whole account, any time in My account. Deleting your account deletes your email and your answers.</li>
     <li>If you save your doctor summary or add check-ins, they are kept privately in your account, in a separate table from shared answers. They are not part of the pilot, unless you choose to add a check-in. Your wellbeing and safety answers are never saved.</li>
     <li>We only email you to confirm your address or reset your password.</li></ul>
+    <h3>Paws Goss (Discussion)</h3>
+    <ul><li>Only logged-in members can read it. You post under a nickname, never your name or email.</li>
+    <li>A MenoPaws moderator reads every post and reply before other members can see it. Three reports hide a post until a moderator looks again.</li>
+    <li>Posts are not used for research or the Patterns page. You can delete your posts any time, and deleting your account deletes all of them.</li></ul>
     <h3>What we never save</h3>
     <ul><li>Your name, phone number, city or IP address. Your email only if you create an account, and never next to your answers.</li>
     <li>Your wellbeing and safety answers, medication names, and notes you typed under "Other".</li>
@@ -2706,7 +2719,7 @@ function wireUnshare() {
   $("#unGo").onclick = async () => { $("#unGo").disabled = true; try { await api("/me/record/delete", {}); myRecord = null; closeDialog(); renderAcct(); toast("Your answers are deleted."); } catch (e) { closeDialog(); if (e.status !== 401) toast("We couldn't delete right now. Please try again."); } };
 }
 function confirmDeleteAccount() {
-  openDialog(`<h2 id="dlgTitle">Delete your account?</h2><p>This deletes your MenoPaws account, your saved summary, all your check-ins and every answer you shared with it. This can't be undone.</p>
+  openDialog(`<h2 id="dlgTitle">Delete your account?</h2><p>This deletes your MenoPaws account, your saved summary, all your check-ins, your Paws Goss posts and nickname, and every answer you shared with it. This can't be undone.</p>
     <div class="row"><button class="btn small danger" id="daGo">Delete my account</button><button class="btn small ghost" id="daNo">Keep it</button></div><p class="hint" id="daMsg" role="status"></p>`);
   $("#daNo").onclick = closeDialog;
   $("#daGo").onclick = async () => {
@@ -2839,6 +2852,185 @@ const _goAcct = go;
 go = function (name) { _goAcct(name); if (name === "login") renderAcct(); if (name === "summary") syncAcctUi(); };
 syncAcctUi();
 if (DEMO) Object.assign(window.mp, { session: () => session, acct: () => acctView, useReal: () => { usedDemoAnswers = false; } });
+
+/* ================= Phase 3: Paws Goss community (members only, every post approved first) ================= */
+const comm = { me: null, posts: [], open: {}, loading: false, queue: null, showQueue: false };
+const HELPLINES = `<ul class="help-list"><li><b>988 Suicide &amp; Crisis Lifeline:</b> call or text <b>988</b> (US, free, 24/7)</li>
+  <li><b>National Domestic Violence Hotline:</b> call <b>1-800-799-7233</b> or text START to 88788</li>
+  <li>In an emergency, call <b>911</b>.</li></ul>`;
+const REPORT_REASONS = ["Could identify someone", "Harmful or unsafe advice", "Unkind or harassment", "Spam or selling", "Something else"];
+function ago(iso) {
+  const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+  if (s < 90) return "just now"; if (s < 3600) return Math.round(s / 60) + " min ago"; if (s < 86400) return Math.round(s / 3600) + " h ago";
+  if (s < 86400 * 14) return Math.round(s / 86400) + " d ago"; return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+}
+
+// Turn the prototype's "coming soon" composer back on; it is gated by login and a nickname instead.
+$("#postText").disabled = false;
+["#postAnon", "#postBtn"].forEach(s => $(s).closest(".row").classList.remove("soon"));
+$("#postAnon").closest("label").hidden = true;
+$("#postText").placeholder = "For example: Is it normal to wake up at 3am every night?";
+
+function commGate(html) { $("#commGate").innerHTML = html; $("#commGate").hidden = !html; }
+async function loadCommunity() {
+  const composer = $("#postText").closest(".composer-card");
+  if (!signedIn()) {
+    composer.hidden = true; $("#talkFilters").hidden = true; $("#threads").innerHTML = ""; $("#commMod").hidden = true;
+    commGate(`<h3>Paws Goss is for MenoPaws members</h3><p>Log in or create a free account to read and post. You'll post under a nickname, never your name or email.</p>
+      <button class="btn small" data-go-acct>Log in or create an account</button>`);
+    return;
+  }
+  comm.loading = true; commGate(""); $("#threads").innerHTML = `<p class="hint">Loading posts…</p>`;
+  try {
+    comm.me = await api("/community/me");
+    if (!comm.me.nick) {
+      composer.hidden = true; $("#talkFilters").hidden = true;
+      commGate(`<h3>Choose a nickname</h3><p class="hint" style="margin:0 0 8px">Other members will see this instead of your name. Pick something that doesn't identify you: no real name, birth year or town.</p>
+        <label class="flabel" for="nickIn">Nickname (3 to 20 letters or numbers)</label><input class="tinput" id="nickIn" maxlength="20" autocomplete="off" spellcheck="false" placeholder="For example: NightOwl">
+        <div class="row"><button class="btn small" id="nickGo">Save nickname</button><span class="hint" id="nickMsg" role="status"></span></div>
+        <p class="hint">You can't change it later, but deleting your account removes it.</p>`);
+      $("#nickGo").onclick = async () => {
+        $("#nickGo").disabled = true; $("#nickMsg").textContent = "Saving…";
+        try { comm.me.nick = (await api("/community/nickname", { nick: $("#nickIn").value })).nick; toast("Welcome to Paws Goss, " + comm.me.nick + "!"); loadCommunity(); }
+        catch (e) { if (e.status !== 401) { $("#nickMsg").textContent = e.message || "Please try another nickname."; $("#nickGo").disabled = false; } }
+      };
+      $("#threads").innerHTML = ""; return;
+    }
+    composer.hidden = false; $("#talkFilters").hidden = false;
+    $("#postHint").innerHTML = `Posting as <b>${h(comm.me.nick)}</b>. A MenoPaws moderator reads every post before it appears. Please leave out names, places, doctors and contact details.`;
+    comm.posts = (await api("/community/posts")).posts || [];
+    $("#commMod").hidden = !comm.me.moderator;
+    renderTalk();
+  } catch (e) { if (e.status !== 401) $("#threads").innerHTML = `<p class="hint">We couldn't load Paws Goss right now. Please try again in a moment.</p>`; }
+  finally { comm.loading = false; }
+}
+
+renderTalk = function () {
+  $("#talkFilters").innerHTML = ["All", ...TOPICS].map(t => `<button class="chip small" aria-pressed="${t === talkFilter}" data-f="${h(t)}">${h(t)}</button>`).join("");
+  $("#talkFilters").querySelectorAll("button").forEach(b => b.onclick = () => { talkFilter = b.dataset.f; renderTalk(); });
+  if (!signedIn() || !comm.me || !comm.me.nick) return;
+  const list = comm.posts.filter(p => talkFilter === "All" || p.topic === talkFilter);
+  $("#threads").innerHTML = list.length ? list.map(postCard).join("") : `<p class="hint">No posts${talkFilter === "All" ? "" : " about " + h(talkFilter.toLowerCase())} yet. Be the first to ask.</p>`;
+  wireThreads();
+};
+function postCard(p) {
+  const pending = p.status !== "approved", o = comm.open[p.id];
+  const replies = o && o.replies ? o.replies.map(r => `<div class="reply${r.status !== "approved" ? " pending" : ""}"><div class="who">${h(r.nick)} · ${ago(r.created)}${r.status !== "approved" ? ` <span class="status wait">Waiting for approval</span>` : ""}</div>${h(r.body)}
+      <div class="thread-actions">${r.mine ? `<button class="linkbtn" data-del-r="${p.id}:${r.id}">Delete</button>` : r.status === "approved" ? `<button class="linkbtn" data-rep-r="${p.id}:${r.id}">Report</button>` : ""}</div></div>`).join("") : "";
+  return `<article class="thread${pending ? " pending" : ""}" data-pid="${p.id}">
+    <div class="thread-top"><span class="ttopic">${h(p.topic)}</span>${pending ? `<span class="status wait">${p.status === "reported" ? "Hidden while we review it" : "Waiting for approval"}</span>` : ""}<span>${h(p.nick)}${p.mine ? " (you)" : ""} · ${ago(p.created)}</span></div>
+    <p class="body post-body">${h(p.body)}</p>
+    ${pending ? `<p class="hint" style="margin:0">Only you can see this until a moderator approves it.</p>` : ""}
+    <div class="thread-actions">
+      ${pending ? "" : `<button class="helpful" aria-pressed="${!!p.iMetoo}" data-metoo="${p.id}">Me too · ${p.metoo || 0}</button>
+      <button class="linkbtn" data-open="${p.id}">${o ? "Hide replies" : p.replies ? `Show ${p.replies} ${p.replies > 1 ? "replies" : "reply"}` : "Reply"}</button>`}
+      ${p.mine ? `<button class="linkbtn" data-del="${p.id}">Delete</button>` : pending ? "" : `<button class="linkbtn" data-rep="${p.id}">Report</button>`}
+    </div>
+    ${o ? `<div class="replies">${o.loading ? `<p class="hint">Loading…</p>` : replies}
+      ${pending ? "" : `<label class="flabel" for="rIn-${p.id}">Reply as ${h(comm.me.nick)}</label><textarea class="tinput" id="rIn-${p.id}" rows="2" maxlength="1000" placeholder="Share what helped you, or just say you understand."></textarea>
+      <div class="row"><button class="btn small" data-send="${p.id}">Send reply</button><span class="hint">A moderator approves replies too.</span></div>`}</div>` : ""}
+  </article>`;
+}
+function wireThreads() {
+  const T = $("#threads");
+  T.querySelectorAll("[data-open]").forEach(b => b.onclick = () => toggleThread(b.dataset.open));
+  T.querySelectorAll("[data-metoo]").forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    try { const r = await api(`/community/posts/${b.dataset.metoo}/metoo`, {}); const p = comm.posts.find(x => x.id === b.dataset.metoo); if (p) { p.metoo = r.metoo; p.iMetoo = r.iMetoo; } renderTalk(); }
+    catch (e) { if (e.status !== 401) toast("That didn't work. Please try again."); b.disabled = false; }
+  });
+  T.querySelectorAll("[data-send]").forEach(b => b.onclick = () => sendReply(b.dataset.send));
+  T.querySelectorAll("[data-rep]").forEach(b => b.onclick = () => openReport(b.dataset.rep));
+  T.querySelectorAll("[data-rep-r]").forEach(b => { const [pid, rid] = b.dataset.repR.split(":"); b.onclick = () => openReport(pid, rid); });
+  T.querySelectorAll("[data-del]").forEach(b => b.onclick = () => askFirst("Delete your post?", "Your post and every reply to it will be deleted. This can't be undone.", "Delete post", async () => {
+    try { await api("/community/delete", { postId: b.dataset.del }); comm.posts = comm.posts.filter(p => p.id !== b.dataset.del); delete comm.open[b.dataset.del]; renderTalk(); toast("Your post is deleted."); }
+    catch (e) { if (e.status !== 401) toast("We couldn't delete it. Please try again."); }
+  }));
+  T.querySelectorAll("[data-del-r]").forEach(b => { const [pid, rid] = b.dataset.delR.split(":"); b.onclick = () => askFirst("Delete your reply?", "This can't be undone.", "Delete reply", async () => {
+    try { await api("/community/delete", { postId: pid, replyId: rid }); await toggleThread(pid, true); toast("Your reply is deleted."); }
+    catch (e) { if (e.status !== 401) toast("We couldn't delete it. Please try again."); }
+  }); });
+}
+async function toggleThread(id, reload) {
+  if (comm.open[id] && !reload) { delete comm.open[id]; return renderTalk(); }
+  comm.open[id] = { loading: true }; renderTalk();
+  try {
+    const r = await api(`/community/posts/${id}`);
+    comm.open[id] = { replies: r.replies };
+    const p = comm.posts.find(x => x.id === id); if (p) Object.assign(p, { replies: r.post.replies, metoo: r.post.metoo });
+  } catch (e) { delete comm.open[id]; if (e.status !== 401) toast("We couldn't load the replies. Please try again."); }
+  renderTalk();
+}
+function supportDialog(kind) {
+  openDialog(`<h2 id="dlgTitle">Thank you for sharing</h2><p>Your ${kind} will appear after a moderator reads it. It sounds like things may be really hard right now. You don't have to wait: you can talk to someone today.</p>
+    ${HELPLINES}<div class="row"><button class="btn small" id="supOk">Okay</button></div>`);
+  $("#supOk").onclick = closeDialog;
+}
+async function sendReply(id) {
+  const box = $("#rIn-" + id), text = box.value.trim();
+  if (text.length < 2) { box.focus(); return toast("Write your reply first."); }
+  try {
+    const r = await api(`/community/posts/${id}/replies`, { body: text });
+    box.value = ""; await toggleThread(id, true);
+    r.support ? supportDialog("reply") : toast("Thanks! Your reply will appear once a moderator approves it.");
+  } catch (e) { if (e.status !== 401) toast(e.message && e.status === 400 ? e.message + "." : "We couldn't send that. Please try again."); }
+}
+$("#postBtn").onclick = async () => {
+  if (!signedIn()) return go("login");
+  const text = $("#postText").value.trim();
+  if (text.length < 10) { $("#postText").focus(); return toast("Write a little more first (at least 10 characters)."); }
+  const btn = $("#postBtn"); btn.disabled = true;
+  try {
+    const r = await api("/community/posts", { topic: postTopic, body: text });
+    $("#postText").value = ""; talkFilter = "All";
+    comm.posts = (await api("/community/posts")).posts || []; renderTalk();
+    replay($("#talkCat .cat"), "hatpop", 800);
+    r.support ? supportDialog("post") : toast("Thanks! Your post will appear once a moderator approves it.");
+  } catch (e) { if (e.status !== 401) toast(e.message && e.status === 400 ? e.message + "." : "We couldn't post that. Please try again."); }
+  finally { btn.disabled = false; }
+};
+function openReport(postId, replyId) {
+  openDialog(`<h2 id="dlgTitle">Report this ${replyId ? "reply" : "post"}</h2><p class="hint">A moderator will look at it. The writer won't know who reported it.</p>
+    <div class="report-reasons" role="radiogroup">${REPORT_REASONS.map((r, i) => `<label class="acct-check"><input type="radio" name="repWhy" value="${h(r)}"${i === 0 ? "" : ""}> ${h(r)}</label>`).join("")}</div>
+    <div class="row"><button class="btn small" id="repGo">Send report</button><button class="btn small ghost" id="repNo">Cancel</button></div><p class="hint" id="repMsg" role="status"></p>`);
+  $("#repNo").onclick = closeDialog;
+  $("#repGo").onclick = async () => {
+    const why = (document.querySelector('input[name="repWhy"]:checked') || {}).value;
+    if (!why) return ($("#repMsg").textContent = "Please choose a reason.");
+    $("#repGo").disabled = true;
+    try { await api("/community/report", { postId, replyId, reason: why }); closeDialog(); toast("Thank you. A moderator will take a look."); }
+    catch (e) { if (e.status !== 401) { $("#repMsg").textContent = "That didn't send. Please try again."; $("#repGo").disabled = false; } }
+  };
+}
+
+/* ---------- Moderation queue (moderators only; the server checks too) ---------- */
+async function renderQueue() {
+  const el = $("#commQueue");
+  if (!comm.showQueue) { el.hidden = true; return; }
+  el.hidden = false; el.innerHTML = `<p class="hint">Loading the queue…</p>`;
+  try { comm.queue = (await api("/community/queue")).items; } catch (e) { if (e.status !== 401) el.innerHTML = `<p class="hint">We couldn't load the queue.</p>`; return; }
+  const q = comm.queue;
+  $("#commModBtn").textContent = `Moderation queue (${q.length})`;
+  el.innerHTML = q.length ? `<p class="hint">Oldest first; anything that mentions self-harm or danger at home is at the top. Approve posts that are kind, safe and don't identify anyone.</p>` + q.map((it, i) => `<div class="q-item${it.urgent ? " urgent" : ""}">
+      <div class="thread-top">${it.urgent ? `<span class="status urgent-tag">Mentions self-harm or danger</span>` : ""}${it.status === "reported" ? `<span class="status wait">Reported ${it.reports}×</span>` : ""}<span>${it.kind === "reply" ? "Reply" : h(it.topic)}</span><span>${h(it.nick)} · ${ago(it.created)}</span></div>
+      ${it.replyTo ? `<p class="hint" style="margin:0">Replying to: “${h(it.replyTo)}”</p>` : ""}
+      <p class="body post-body">${h(it.body)}</p>
+      <div class="row"><button class="btn small" data-q="${i}" data-d="approve">Approve</button><button class="btn small ghost danger" data-q="${i}" data-d="remove">Remove</button></div></div>`).join("")
+    : `<p class="hint">Nothing waiting. Nice work.</p>`;
+  el.querySelectorAll("[data-q]").forEach(b => b.onclick = async () => {
+    el.querySelectorAll("[data-q]").forEach(x => x.disabled = true);
+    try { await api("/community/decide", { key: q[+b.dataset.q].key, decision: b.dataset.d }); toast(b.dataset.d === "approve" ? "Approved." : "Removed."); comm.posts = (await api("/community/posts")).posts || []; renderTalk(); }
+    catch (e) { if (e.status !== 401) toast(e.status === 403 ? "Only moderators can do that." : "That didn't work. Please try again."); }
+    renderQueue();
+  });
+}
+$("#commModBtn").onclick = () => { comm.showQueue = !comm.showQueue; renderQueue(); };
+
+const _goComm = go;
+go = function (name) { _goComm(name); if (name === "talk") { comm.open = {}; comm.showQueue = false; $("#commQueue").hidden = true; loadCommunity(); } };
+const _endSessionComm = endSession;
+endSession = function (msg) { comm.me = null; comm.posts = []; comm.open = {}; comm.queue = null; _endSessionComm(msg); if (!$("#s-talk").hidden) loadCommunity(); };
+if (DEMO) Object.assign(window.mp, { comm: () => comm });
 
 go("welcome");
 })();
