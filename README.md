@@ -13,15 +13,17 @@ Built in one day at **Build For Her**, a women's health hackathon during SF Tech
 | Version | Link | Stores data? |
 | --- | --- | --- |
 | **Demo** (hackathon prototype) | [agentops-aby.github.io/MenoPaws](https://agentops-aby.github.io/MenoPaws/) | No. Nothing leaves the browser. |
-| **Pilot** | [agentops-aby.github.io/MenoPaws/pilot](https://agentops-aby.github.io/MenoPaws/pilot/) | Yes, only what she switches on. |
+| **Pilot** | [agentops-aby.github.io/MenoPaws/pilot](https://agentops-aby.github.io/MenoPaws/pilot/) | Yes, only what she chooses to share. |
 
 **How the pilot stores data**
 
-- Saved only when she turns on sharing at the end. Each switch starts off; a "Yes, share all three" button turns them all on in one tap, and she can turn any off.
+- Saved only when she chooses at the end of her summary: **Share everything**, **Share my answers only**, or **Keep it private**. Nothing is pre-selected.
 - Her own story is cleaned on her device (names, places, dates, contact details), she reviews it, and the server removes contact details again.
 - Answers go to an encrypted database in AWS (DynamoDB with a MenoPaws-only encryption key, 35-day backups, audit logging). Only the MenoPaws team can read it.
 - No name, email, city, exact age, wellbeing or safety answers, or medication names are ever stored.
-- She gets a private 4-word code to delete her story at any time. We never store who she is.
+- Without an account, she gets a private 4-word code to delete her story at any time. We never store who she is.
+- **Optional free account** (email + password, Amazon Cognito): she can save her doctor summary, add monthly check-ins with her own chart, and see, change or delete what she shared. Her email lives only in the login service, never next to her answers. Wellbeing and safety answers are never saved. Deleting her account deletes everything.
+- **Paws Goss** (Discussion): members only, under a nickname. Every post and reply is approved by the MenoPaws team before it appears; posts mentioning self-harm or danger show helplines at once and go to the top of the queue. Posts are never used for research.
 - Patterns show live group totals only once 10 or more women have shared.
 - The page loads no trackers or third-party fonts.
 
