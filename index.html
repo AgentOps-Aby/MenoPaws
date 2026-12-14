@@ -709,6 +709,9 @@ pre.record .off{color:#8e7685}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
+.share-yn{display:flex;gap:12px;flex-wrap:wrap}.share-yn .btn{flex:1 1 200px;min-height:52px;font-size:17px}
+#acctNote,#contribBtn,#s-summary .story-review{display:none!important}
+.gate-msg{background:var(--petal);border:2px solid var(--ink);border-radius:14px;padding:12px 16px;margin:0 0 14px;font-weight:600}
 .sitefoot{max-width:1180px;margin:24px auto 32px;padding:0 16px;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;font-size:13px;color:var(--muted)}
 .story-review{margin:4px 0 12px 0}.story-review textarea{width:100%;min-height:120px;font:inherit;line-height:1.5}
 .dlg-back{position:fixed;inset:0;background:rgba(43,26,37,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
@@ -786,7 +789,7 @@ pre.record .off{color:#8e7685}
         <h1>Meno<span>Paws</span></h1>
         <p class="lede-big">This is your place for education, self-advocacy, and community building around perimenopause and menopause.</p>
         <p class="lede">Talk with Paws about your pause-experiences, and get a clear summary to bring to your doctor. If you choose, your answers join the MenoPaws pilot, so together we can see what women are going through.</p>
-        <div class="hero-actions"><button class="btn big hero-btn" data-go="chat">Start my story</button><button class="btn big ghost hero-btn" id="heroAcct" data-go-acct>Log in or create account</button></div><p class="hero-note" id="heroNote">Save your story, check-ins and Paws Goss with a free account.</p>
+        <button class="btn big hero-btn" id="heroStart" data-go="chat">Log in to start my story</button><p class="hero-note" id="heroNote">New here? It takes a minute to create a free account.</p>
       </div>
     </div>
     <div class="cta">
@@ -1039,7 +1042,7 @@ pre.record .off{color:#8e7685}
         <div class="where">
           <h4>Where your answers go</h4>
           <p><b>Your doctor summary</b> stays with you. Only you decide who sees it.</p>
-          <p><b>The MenoPaws pilot</b> gets only what you switch on at the end. Only the MenoPaws team can see saved answers; everyone else sees group totals of 10 or more women.</p>
+          <p><b>The MenoPaws pilot</b> gets your answers only if you say yes at the end. Only the MenoPaws team can see saved answers; everyone else sees group totals of 10 or more women.</p>
           <p><b>Never shared:</b> your wellbeing and safety answers, medication names, your name, email and city. <button class="linkbtn" data-privacy>Privacy notice</button></p>
         </div>
       </aside>
@@ -1066,10 +1069,12 @@ pre.record .off{color:#8e7685}
         <div class="paws-note"><div id="noteCat"></div><p><b>You've got this.</b> You know your body best, and now it's all in writing. Walk in, take a deep breath, and ask every question on your list. I'll be right here, purring for you. <span>Paws</span></p></div>
       </article>
       <article class="card">
-        <div class="card-top"><h3>For the MenoPaws pilot</h3><span class="pill" id="consentPill">Not shared</span></div>
-        <p class="choice-q">Would you like to help other women by sharing your answers?</p>
-        <p class="hint" style="margin:0 0 8px">Pick one. You can change or delete it later.</p>
-        <div class="choices" role="radiogroup" aria-label="What to share"><button type="button" class="choice" role="radio" aria-checked="false" data-choice="all"><span class="dot" aria-hidden="true"></span><span><b>Share everything</b><small id="chAllD">Your answers, background details and story</small></span></button><button type="button" class="choice" role="radio" aria-checked="false" data-choice="answers"><span class="dot" aria-hidden="true"></span><span><b>Share my answers only</b><small>Symptoms, stage and timeline. No story, no background details</small></span></button><button type="button" class="choice" role="radio" aria-checked="false" data-choice="private"><span class="dot" aria-hidden="true"></span><span><b>Keep it private</b><small id="chPrivD">Nothing is shared with the pilot</small></span></button></div>
+        <div class="card-top"><h3>Help other women</h3><span class="pill" id="consentPill">Not shared</span></div>
+        <p class="choice-q">Add your answers to the MenoPaws pilot?</p>
+        <p class="hint" style="margin:0 0 10px">It helps other women and researchers see the patterns. Your name and email are never attached. Your story is included with names, places and dates removed. You can change or delete it any time in My account.</p>
+        <div class="share-yn"><button type="button" class="btn" id="shareYes">Yes, add them</button><button type="button" class="btn ghost" id="shareNo">No, keep private</button></div>
+        <p class="hint" style="margin:8px 0 0">Either way, your doctor summary is saved privately in your account.</p>
+        <div class="choices" hidden role="radiogroup" aria-label="What to share"><button type="button" class="choice" role="radio" aria-checked="false" data-choice="all"><span class="dot" aria-hidden="true"></span><span><b>Share everything</b><small id="chAllD">Your answers, background details and story</small></span></button><button type="button" class="choice" role="radio" aria-checked="false" data-choice="answers"><span class="dot" aria-hidden="true"></span><span><b>Share my answers only</b><small>Symptoms, stage and timeline. No story, no background details</small></span></button><button type="button" class="choice" role="radio" aria-checked="false" data-choice="private"><span class="dot" aria-hidden="true"></span><span><b>Keep it private</b><small id="chPrivD">Nothing is shared with the pilot</small></span></button></div>
         <p class="hint acct-note" id="acctNote"></p>
         <div class="toggle" hidden><button class="switch" role="switch" aria-checked="false" id="cData" aria-labelledby="cDataT"></button><div><div class="t" id="cDataT">Add my answers to the MenoPaws pilot</div><div class="d">Age range, country, stage, symptoms, timeline and what helped. No name, email, city or exact age. Wellbeing and safety answers are never shared.</div></div></div>
         <div class="toggle" hidden><button class="switch" role="switch" aria-checked="false" id="cStory" aria-labelledby="cStoryT" disabled></button><div><div class="t" id="cStoryT">Include my story, in my own words</div><div class="d">We remove names, places and dates on your device, then you check it before it is saved.</div></div></div>
@@ -1118,7 +1123,7 @@ pre.record .off{color:#8e7685}
     <div class="foot"><span>MenoPaws pilot · Built at Build For Her, SF Tech Week 2026</span><button class="linkbtn" id="resetBtn">Start a new story</button></div>
   </section>
 </div>
-<footer class="sitefoot"><span>MenoPaws pilot · Not medical advice</span><span><button class="linkbtn" data-privacy>Privacy</button> · <button class="linkbtn" data-delete>Delete my story</button></span></footer>
+<footer class="sitefoot"><span>MenoPaws pilot · Not medical advice</span><span><button class="linkbtn" data-privacy>Privacy</button></span></footer>
 <div class="dlg-back" id="dlgBack" hidden><div class="dlg card" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><button class="dlg-x" id="dlgX" aria-label="Close">×</button><div id="dlgBody"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -2400,7 +2405,7 @@ function openPrivacy() {
     <h3>How long we keep it</h3>
     <p>Until the pilot ends. Then it is deleted.</p>
     <h3>Your choices</h3>
-    <p>Sharing is optional, and you can skip any question. An account is optional too. Without one, you can delete your answers any time with the 4-word code you get when you share. <button class="linkbtn" id="privDel">Delete my story</button></p>
+    <p>You need a free account to tell your story. Sharing is optional, and you can skip any question. You can see, change or delete everything you saved or shared any time in My account.</p>
     <h3>Questions</h3>
     <p>Email <b>menopaws.sfwomen@gmail.com</b>. Please don't include health details in your email.</p>`);
   $("#privDel").onclick = openDelete;
@@ -2613,9 +2618,9 @@ function syncAcctUi() {
   if (note) note.innerHTML = session
     ? `Logged in as <b>${h(session.email)}</b>. Saving also keeps your summary in <button class="linkbtn" data-go-acct>My account</button>, private to you.`
     : `<button class="linkbtn" data-go-acct>Log in</button> to keep your summary and change your answers later. No account? You'll get a private code instead.`;
-  const ha = $("#heroAcct"), hn = $("#heroNote");
-  if (ha) ha.textContent = session ? "My account" : "Log in or create account";
-  if (hn) hn.innerHTML = session ? `Welcome back, <b>${h(session.email)}</b>.` : "Save your story, check-ins and Paws Goss with a free account.";
+  const hs = $("#heroStart"), hn = $("#heroNote");
+  if (hs) hs.textContent = session ? "Start my story" : "Log in to start my story";
+  if (hn) hn.innerHTML = session ? `Welcome back, <b>${h(session.email)}</b>.` : "New here? It takes a minute to create a free account.";
   const pd = $("#chPrivD"); if (pd) pd.textContent = session ? "Nothing is shared. Your summary is still saved to your account." : "Nothing is shared with the pilot";
   if (typeof renderRecord === "function") renderRecord();
   if (!$("#s-login").hidden) renderAcct();
@@ -2781,7 +2786,6 @@ $("#contribBtn").onclick = async () => {
     if (consent.data) { myRecord = (await api("/me/record", buildPayload())).record; contributed = true; done.push(shareChoice === "all" ? "your shared answers, background details" + (buildPayload().record.story_text ? " and story" : "") : "your shared answers"); }
     openDialog(`<h2 id="dlgTitle">Saved to your account</h2>
       <p>We saved ${done.map(h).join(" and ")}. You can see, change or delete ${done.length > 1 ? "them" : "it"} any time in <b>My account</b>.</p>
-      <p class="hint">Because you're logged in, you don't need a deletion code. Your account is how you manage what you shared.</p>
       <div class="row"><button class="btn small ghost" id="svAcct">Go to My account</button><button class="btn small" id="svDash">See the patterns</button></div>`);
     $("#svAcct").onclick = () => { closeDialog(); go("login"); };
     $("#svDash").onclick = () => { closeDialog(); go("dash"); };
@@ -3069,6 +3073,40 @@ go = function (name) { _goComm(name); if (name === "talk") { comm.open = {}; com
 const _endSessionComm = endSession;
 endSession = function (msg) { comm.me = null; comm.posts = []; comm.open = {}; comm.queue = null; _endSessionComm(msg); if (!$("#s-talk").hidden) loadCommunity(); };
 if (DEMO) Object.assign(window.mp, { comm: () => comm });
+
+/* ================= Login first, and one simple sharing question =================
+   Telling her story, her summary, Patterns and My account need a free account.
+   Learn, Prepare, Resources and About stay open to everyone. */
+const NEEDS_LOGIN = { chat: "start your story", summary: "see your summary", dash: "see the patterns", profile: "see your account" };
+let afterLogin = null;
+const _goGate = go;
+go = function (name) {
+  if (NEEDS_LOGIN[name] && !signedIn()) {
+    afterLogin = name; acctView = "login";
+    _goGate("login");
+    const m = $("#gateMsg"); if (m) { m.textContent = `Please log in or create a free account to ${NEEDS_LOGIN[name]}.`; m.hidden = false; }
+    return;
+  }
+  if (name !== "login") { const m = $("#gateMsg"); if (m) m.hidden = true; }
+  _goGate(name);
+};
+$("#s-login .login-wrap").insertAdjacentHTML("beforebegin", `<p class="gate-msg" id="gateMsg" role="status" hidden></p>`);
+const _startSessionGate = startSession;
+startSession = function (res) {
+  _startSessionGate(res);
+  const m = $("#gateMsg"); if (m) m.hidden = true;
+  if (afterLogin) { const n = afterLogin; afterLogin = null; setTimeout(() => go(n), 0); }
+};
+
+/* One question at the end: Yes adds everything (story with names removed), No keeps it private.
+   Either way her summary is saved to her account. */
+function shareAnswer(yes) {
+  if (!signedIn()) { afterLogin = "summary"; return go("login"); }
+  applyChoice(yes ? "all" : "private");
+  $("#contribBtn").onclick();
+}
+$("#shareYes").onclick = () => shareAnswer(true);
+$("#shareNo").onclick = () => shareAnswer(false);
 
 go("welcome");
 })();
